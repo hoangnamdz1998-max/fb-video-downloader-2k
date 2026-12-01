@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: fb-video-downloader-2k
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

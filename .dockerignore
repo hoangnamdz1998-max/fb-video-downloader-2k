@@ -1,0 +1,10 @@
+downloads/
+__pycache__/
+*.pyc
+*.log
+cloudflared.exe
+run.bat
+.git/
+.gitignore
+cookies.txt
+.env
