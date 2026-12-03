@@ -4,3 +4,4 @@ yt-dlp
 imageio-ffmpeg
 qrcode
 pydantic
+python-multipart

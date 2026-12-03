@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>FB Video Downloader 2K - Tải Video Facebook (Không Âm Thanh)</title>
-  
+  <title>FB Video 2K & Ghép Nhạc Trend</title>
+
   <!-- PWA & Mobile Meta Tags -->
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="FB 2K Mute">
+  <meta name="apple-mobile-web-app-title" content="FB 2K Nhạc Trend">
   <link rel="manifest" href="/manifest.json">
 
   <!-- Tailwind CSS CDN -->
@@ -21,125 +21,114 @@
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    
+
     * {
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
-    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .badge-2k {
       background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
       animation: pulseGlow 2s infinite alternate;
     }
     @keyframes pulseGlow {
-      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
-      100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.8); }
-    }
-
-    /* Toggle switch styling */
-    .toggle-checkbox:checked {
-      right: 0;
-      border-color: #3b82f6;
-    }
-    .toggle-checkbox:checked + .toggle-label {
-      background-color: #2563eb;
+      0% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.35); }
+      100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.75); }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-10">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white pb-12">
 
-  <!-- Background decorative glows -->
-  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed bottom-0 right-0 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <!-- Background glows -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-96 bg-fuchsia-600/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed bottom-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80 px-4 py-3">
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-slate-950/85 border-b border-slate-800/80 px-4 py-3">
     <div class="max-w-md mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/25">
-          <i data-lucide="video" class="w-5 h-5 text-white"></i>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-fuchsia-600 via-indigo-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-fuchsia-500/25">
+          <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <span class="font-bold text-base tracking-tight text-white">FB Downloader</span>
-            <span class="badge-2k text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded text-white shadow-sm">2K Siêu Nét</span>
+            <span class="font-bold text-base tracking-tight text-white">FB 2K Studio</span>
+            <span class="badge-2k text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded text-white">Nhạc Trend</span>
           </div>
-          <p class="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
-            <i data-lucide="volume-x" class="w-3 h-3"></i> Chế độ: Không cần âm thanh
-          </p>
+          <p class="text-[11px] text-slate-400">Tải video 2K • Ghép nhạc • Xem trước</p>
         </div>
       </div>
 
       <button id="btnShowQr" class="flex items-center gap-1.5 bg-slate-800/80 hover:bg-slate-700/80 active:scale-95 transition text-xs font-semibold px-3 py-2 rounded-xl border border-slate-700 text-slate-200">
         <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
-        <span class="hidden sm:inline">Mở trên ĐT</span>
+        <span class="hidden sm:inline">QR ĐT</span>
       </button>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="flex-1 max-w-md w-full mx-auto px-4 pt-6 space-y-6">
+  <main class="flex-1 max-w-md w-full mx-auto px-4 pt-5 space-y-5">
 
-    <!-- Hero Card -->
-    <div class="text-center space-y-2">
-      <h1 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-        Tải Video FB <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300">2K Không Tiếng</span>
-      </h1>
-      <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">
-        Tách lấy luồng hình ảnh 2K trực tiếp từ Facebook, bỏ qua âm thanh giúp tốc độ tải siêu nhanh về điện thoại.
-      </p>
+    <!-- Mode Switcher -->
+    <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+      <button id="tabModeMusic" class="py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white shadow-md">
+        <i data-lucide="music" class="w-3.5 h-3.5"></i>
+        <span>Ghép Nhạc Trend</span>
+      </button>
+      <button id="tabModeMute" class="py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white">
+        <i data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+        <span>Chỉ Tải 2K Câm</span>
+      </button>
     </div>
 
-    <!-- Input Section -->
-    <div class="bg-slate-900/90 rounded-2xl p-3.5 border border-slate-800 shadow-xl space-y-3">
+    <!-- Step 1: Video URL Input -->
+    <section class="bg-slate-900/90 rounded-2xl p-3.5 border border-slate-800 shadow-xl space-y-3">
+      <div class="flex items-center justify-between text-xs font-bold text-slate-300 px-0.5">
+        <span class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center">1</span>
+          Dán link video (Facebook, TikTok, Reels...)
+        </span>
+      </div>
+
       <div class="relative flex items-center">
-        <i data-lucide="link" class="w-5 h-5 text-slate-500 absolute left-3.5 pointer-events-none"></i>
-        <input 
+        <i data-lucide="link" class="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none"></i>
+        <input
           id="fbUrlInput"
-          type="url" 
-          placeholder="Dán link video Facebook vào đây..." 
-          class="w-full bg-slate-950 border border-slate-700/80 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-11 pr-24 py-3.5 text-sm text-white placeholder-slate-500 transition outline-none"
+          type="url"
+          placeholder="Dán link video vào đây..."
+          class="w-full bg-slate-950 border border-slate-700/80 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/20 rounded-xl pl-10 pr-24 py-3 text-sm text-white placeholder-slate-500 transition outline-none"
         />
-        
-        <!-- Action Buttons inside input -->
         <div class="absolute right-2 flex items-center gap-1">
           <button id="btnClear" class="hidden p-1.5 text-slate-400 hover:text-white transition">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-          <button id="btnPaste" class="flex items-center gap-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 hover:text-blue-300 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-blue-500/30 transition active:scale-95">
+          <button id="btnPaste" class="flex items-center gap-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-400 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-blue-500/30 transition active:scale-95">
             <i data-lucide="clipboard" class="w-3.5 h-3.5"></i>
             <span>Dán</span>
           </button>
         </div>
       </div>
 
-      <!-- Submit Button -->
-      <button 
+      <button
         id="btnFetch"
-        class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:opacity-95 active:scale-[0.98] transition font-bold py-3.5 rounded-xl text-white shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 text-sm"
+        class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-fuchsia-600 hover:opacity-95 active:scale-[0.98] transition font-bold py-3 rounded-xl text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 text-sm"
       >
-        <i data-lucide="search" class="w-4 h-4"></i>
-        <span>Phân tích & Lấy Video 2K</span>
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Phân tích Video & Gợi Ý Nhạc</span>
       </button>
 
-      <!-- Status / Error message -->
       <div id="statusAlert" class="hidden p-3 rounded-xl text-xs flex items-start gap-2 border"></div>
-    </div>
+    </section>
 
     <!-- Loading Skeleton -->
     <div id="loadingBox" class="hidden bg-slate-900/60 rounded-2xl p-5 border border-slate-800 animate-pulse space-y-4">
-      <div class="h-44 bg-slate-800 rounded-xl"></div>
+      <div class="h-40 bg-slate-800 rounded-xl"></div>
       <div class="space-y-2">
         <div class="h-4 bg-slate-800 rounded w-3/4"></div>
         <div class="h-3 bg-slate-800 rounded w-1/2"></div>
@@ -147,163 +136,266 @@
       <div class="h-10 bg-slate-800 rounded-xl"></div>
     </div>
 
-    <!-- Video Result Card -->
-    <div id="resultCard" class="hidden bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl transition-all">
-      <!-- Thumbnail & Play icon -->
-      <div class="relative bg-black w-full h-48 overflow-hidden group">
-        <img id="videoThumb" src="" alt="Thumbnail" class="w-full h-full object-cover opacity-90">
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
-        
-        <!-- Duration badge -->
-        <span id="videoDuration" class="absolute bottom-2.5 right-2.5 bg-black/80 backdrop-blur-md text-white text-[11px] font-bold px-2 py-0.5 rounded-md border border-white/10 flex items-center gap-1">
-          <i data-lucide="clock" class="w-3 h-3 text-cyan-400"></i>
-          <span>00:00</span>
-        </span>
+    <!-- Step 2: Video Info & Music Picker -->
+    <section id="resultCard" class="hidden space-y-4">
 
-        <!-- Quality tag -->
-        <span id="videoMaxRes" class="absolute top-2.5 left-2.5 badge-2k text-white text-[10px] font-extrabold px-2 py-1 rounded shadow-md uppercase tracking-wider">
-          2K Ultra HD
-        </span>
+      <!-- Video Info Card -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="relative bg-black w-full h-44 overflow-hidden">
+          <img id="videoThumb" src="" alt="Thumbnail" class="w-full h-full object-cover opacity-90">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+          <span id="videoDuration" class="absolute bottom-2.5 right-2.5 bg-black/80 backdrop-blur-md text-white text-[11px] font-bold px-2 py-0.5 rounded-md border border-white/10 flex items-center gap-1">
+            <i data-lucide="clock" class="w-3 h-3 text-cyan-400"></i>
+            <span>00:00</span>
+          </span>
+          <span id="videoMaxRes" class="absolute top-2.5 left-2.5 badge-2k text-white text-[10px] font-extrabold px-2 py-1 rounded shadow-md uppercase">
+            2K Ultra HD
+          </span>
+        </div>
 
-        <!-- No Audio Tag -->
-        <span id="audioStatusBadge" class="absolute top-2.5 right-2.5 bg-slate-900/90 text-amber-400 text-[10px] font-bold px-2 py-1 rounded-md border border-amber-500/30 flex items-center gap-1 backdrop-blur-md">
-          <i data-lucide="volume-x" class="w-3 h-3"></i>
-          <span>Không tiếng</span>
-        </span>
+        <div class="p-4 space-y-3">
+          <div>
+            <h3 id="videoTitle" class="text-sm font-bold text-white line-clamp-2 leading-snug">Tiêu đề video</h3>
+            <p id="videoAuthor" class="text-xs text-slate-400 mt-1 truncate">Tác giả</p>
+          </div>
+
+          <!-- Resolution Chips -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-300">Độ phân giải video:</label>
+            <div id="qualityOptionsContainer" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Info content -->
-      <div class="p-4 space-y-4">
-        <div>
-          <h3 id="videoTitle" class="text-sm font-bold text-white line-clamp-2 leading-snug">Tiêu đề video</h3>
-          <div class="flex items-center gap-2 mt-1.5 text-xs text-slate-400">
-            <span id="videoAuthor" class="truncate font-medium text-slate-300">Tác giả</span>
+      <!-- Music Picker Card (Only in Music Mode) -->
+      <div id="musicSection" class="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3.5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-1.5 text-xs font-bold text-white">
+            <span class="w-5 h-5 rounded-full bg-fuchsia-600 text-white text-[11px] flex items-center justify-center">2</span>
+            Chọn nhạc hợp video / Trend
+          </span>
+          <span id="selectedMusicBadge" class="text-[11px] text-emerald-400 font-semibold truncate max-w-[160px]">Tự động chọn nhạc hay</span>
+        </div>
+
+        <!-- Auto Mood Suggestion Banner -->
+        <div id="moodSuggestionBox" class="bg-fuchsia-950/30 border border-fuchsia-500/30 rounded-xl p-2.5 flex items-center gap-2 text-xs">
+          <i data-lucide="wand-2" class="w-4 h-4 text-fuchsia-400 flex-shrink-0"></i>
+          <div class="min-w-0">
+            <span class="font-bold text-fuchsia-300" id="moodSuggestLabel">Gợi ý thông minh: Hot Trend</span>
+            <p class="text-[11px] text-slate-400 truncate" id="moodSuggestReason">Tự động chọn thể loại hợp nội dung video</p>
           </div>
         </div>
 
-        <!-- No Audio Option Switch -->
-        <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-              <i data-lucide="volume-x" class="w-4 h-4"></i>
+        <!-- Music Source Tabs -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px] font-bold">
+          <button id="srcTabSearch" class="py-2 rounded-lg bg-slate-800 text-white transition">🔥 Kho Trend</button>
+          <button id="srcTabLink" class="py-2 rounded-lg text-slate-400 hover:text-white transition">🔗 Link Nhạc</button>
+          <button id="srcTabUpload" class="py-2 rounded-lg text-slate-400 hover:text-white transition">📁 Máy ĐT</button>
+        </div>
+
+        <!-- Sub-panel 1: Search & Moods -->
+        <div id="panelSearchMusic" class="space-y-3">
+          <!-- Mood horizontal pills -->
+          <div id="moodPills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- Search music input -->
+          <div class="flex gap-1.5">
+            <input
+              id="musicSearchInput"
+              type="text"
+              placeholder="Tìm tên bài hát trend (VD: Cắt đôi nỗi sầu)..."
+              class="flex-1 bg-slate-950 border border-slate-700/80 focus:border-fuchsia-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+            />
+            <button id="btnSearchMusic" class="bg-fuchsia-600 hover:bg-fuchsia-500 active:scale-95 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span>Tìm</span>
+            </button>
+          </div>
+
+          <!-- Hidden Audio Player for quick listening -->
+          <audio id="audioQuickPreview" class="hidden"></audio>
+
+          <!-- Track list -->
+          <div id="musicTrackList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <p class="text-xs text-slate-400 text-center py-4">Đang tải danh sách nhạc trend...</p>
+          </div>
+        </div>
+
+        <!-- Sub-panel 2: Paste Music Link (TikTok / FB / YouTube / SoundCloud) -->
+        <div id="panelLinkMusic" class="hidden space-y-2.5">
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Dán link 1 video <strong>TikTok, Facebook Reels, YouTube hoặc SoundCloud</strong> có nhạc trend — hệ thống sẽ tự tách nhạc nền ghép vào video của bạn!
+          </p>
+          <div class="flex gap-1.5">
+            <input
+              id="musicUrlInput"
+              type="url"
+              placeholder="Dán link TikTok / YouTube / SoundCloud..."
+              class="flex-1 bg-slate-950 border border-slate-700/80 focus:border-fuchsia-500 rounded-xl px-3 py-2.5 text-xs text-white placeholder-slate-500 outline-none"
+            />
+            <button id="btnPasteMusicUrl" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 text-xs font-bold px-3 rounded-xl border border-slate-700">Dán</button>
+          </div>
+        </div>
+
+        <!-- Sub-panel 3: Upload Audio from Phone -->
+        <div id="panelUploadMusic" class="hidden space-y-2.5">
+          <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-slate-700 hover:border-fuchsia-500 rounded-xl bg-slate-950/60 cursor-pointer transition">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-fuchsia-400 mb-1.5"></i>
+            <span class="text-xs font-bold text-slate-200" id="uploadFileName">Bấm chọn file nhạc (MP3, M4A) từ điện thoại</span>
+            <span class="text-[11px] text-slate-500 mt-0.5">Tối đa 40MB</span>
+            <input id="musicFileInput" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Fine-tuning bar: Start time & Original Audio -->
+        <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-slate-300">Bắt đầu nhạc từ giây thứ (đoạn điệp khúc):</span>
+              <span class="text-fuchsia-400 font-bold" id="startSecLabel">0s</span>
             </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-sec="0" class="sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-fuchsia-600 text-white">0s</button>
+              <button type="button" data-sec="15" class="sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">15s</button>
+              <button type="button" data-sec="30" class="sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">30s</button>
+              <button type="button" data-sec="45" class="sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">45s</button>
+              <button type="button" data-sec="60" class="sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300">60s</button>
+              <input id="musicStartCustom" type="number" min="0" value="0" class="w-14 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-center text-white outline-none" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
             <div>
-              <span class="text-xs font-bold text-white block">Không cần âm thanh</span>
-              <span class="text-[11px] text-emerald-400 font-medium">Tải siêu tốc (Chỉ lấy hình 2K)</span>
+              <span class="text-xs font-semibold text-slate-200 block">Âm thanh gốc của video</span>
+              <span class="text-[11px] text-slate-500">Tắt 100% hoặc giữ nhẹ làm tiếng nền</span>
             </div>
-          </div>
-
-          <!-- Switch -->
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="noAudioToggle" checked class="sr-only peer">
-            <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
-          </label>
-        </div>
-
-        <!-- Resolution Selector -->
-        <div class="space-y-2">
-          <label class="text-xs font-semibold text-slate-300 flex items-center justify-between">
-            <span>Chọn độ phân giải:</span>
-            <span class="text-[11px] text-cyan-400">Khuyên dùng 2K</span>
-          </label>
-          <div id="qualityOptionsContainer" class="space-y-2">
-            <!-- Dynamically injected -->
+            <select id="origAudioSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-200 outline-none">
+              <option value="0" selected>🔇 Tắt tiếng gốc 100%</option>
+              <option value="0.25">🔉 Trộn nhẹ tiếng gốc (25%)</option>
+            </select>
           </div>
         </div>
+      </div>
 
-        <!-- Main Download Action Button -->
-        <button 
-          id="btnStartDownload"
-          class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-3.5 rounded-xl text-white shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 text-sm mt-3"
+      <!-- Generate / Download Action Button -->
+      <button
+        id="btnStartProcess"
+        class="w-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-orange-500 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-4 rounded-2xl text-white shadow-xl shadow-fuchsia-600/25 flex items-center justify-center gap-2 text-sm"
+      >
+        <i data-lucide="wand-sparkles" class="w-5 h-5"></i>
+        <span id="btnStartProcessText">TẢI VIDEO 2K & GHÉP NHẠC XEM TRƯỚC</span>
+      </button>
+    </section>
+
+    <!-- Step 3: Live Preview Video + Final Download Card -->
+    <section id="previewCard" class="hidden bg-slate-900 rounded-2xl border-2 border-emerald-500/60 overflow-hidden shadow-2xl space-y-4 p-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center">✓</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-white">Xem Trước Video Hoàn Chỉnh</h3>
+            <p id="previewMeta" class="text-[11px] text-emerald-400 font-medium">Đã ghép nhạc • Chuẩn 2K H.264</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Video Player for iPhone & Android -->
+      <div class="bg-black rounded-xl overflow-hidden border border-slate-800">
+        <video id="previewPlayer" controls playsinline preload="metadata" class="w-full max-h-96 mx-auto"></video>
+      </div>
+
+      <div class="space-y-2.5">
+        <a
+          id="btnFinalDownload"
+          href="#"
+          download
+          class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-extrabold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition text-sm"
         >
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span id="btnDownloadText">TẢI VIDEO 2K (KHÔNG TIẾNG) VỀ ĐIỆN THOẠI</span>
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span>BẤM TẢI VIDEO NÀY VỀ ĐIỆN THOẠI</span>
+        </a>
+
+        <button
+          id="btnChangeMusic"
+          class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 text-xs transition active:scale-95"
+        >
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-fuchsia-400"></i>
+          <span>Chưa ưng? Đổi bài nhạc khác & Ghép lại (2 giây)</span>
         </button>
       </div>
-    </div>
+    </section>
 
-    <!-- Progress Modal -->
-    <div id="progressModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-6 text-center space-y-5 shadow-2xl">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 animate-pulse">
-          <i data-lucide="hard-drive-download" class="w-7 h-7"></i>
-        </div>
-
-        <div class="space-y-1">
-          <h3 class="text-base font-bold text-white">Đang tải video 2K...</h3>
-          <p id="progressMessage" class="text-xs text-slate-400">Đang chuẩn bị luồng dữ liệu 2K không tiếng...</p>
-        </div>
-
-        <!-- Progress bar -->
-        <div class="space-y-1.5">
-          <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden p-0.5 border border-slate-700">
-            <div id="progressBar" class="bg-gradient-to-r from-amber-500 via-orange-400 to-yellow-300 h-full rounded-full transition-all duration-300 w-5"></div>
-          </div>
-          <div class="flex justify-between text-[11px] text-slate-400 font-semibold px-1">
-            <span>Tiến trình</span>
-            <span id="progressPercent">10%</span>
-          </div>
-        </div>
-
-        <!-- Finish button -->
-        <div id="downloadReadyBox" class="hidden space-y-3 pt-2">
-          <a 
-            id="btnDirectSave"
-            href="#"
-            download
-            class="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition text-sm"
-          >
-            <i data-lucide="check-circle" class="w-4 h-4"></i>
-            <span>BẤM ĐỂ LƯU VÀO ĐIỆN THOẠI</span>
-          </a>
-          <button id="btnCloseModal" class="text-xs text-slate-400 hover:text-white transition py-1">
-            Đóng cửa sổ
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Save Instructions Guide -->
-    <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800/80 text-xs space-y-2.5">
+    <!-- Instructions -->
+    <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800/80 text-xs space-y-2">
       <div class="flex items-center gap-2 font-bold text-slate-200">
         <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400"></i>
-        <span>Cách lưu video vào Cuộn Camera (Photos):</span>
+        <span>Cách lưu vào Cuộn Camera (iPhone Safari):</span>
       </div>
-      <div class="space-y-1.5 text-slate-400 pl-6 list-disc">
-        <p>📱 <strong class="text-slate-300">iPhone (Safari):</strong> Bấm Tải về -> Bấm vào biểu tượng <strong>Tải về</strong> ở thanh địa chỉ -> Mở video -> Bấm nút <strong>Chia sẻ</strong> -> Chọn <strong>"Lưu video"</strong> để vào ứng dụng Ảnh.</p>
-        <p>🤖 <strong class="text-slate-300">Android (Chrome):</strong> Video tự động lưu trực tiếp vào ứng dụng <strong>Bộ sưu tập / Tệp tải về</strong>.</p>
-      </div>
+      <p class="text-slate-400 leading-relaxed">
+        Xem video xong -> bấm <strong>"BẤM TẢI VIDEO NÀY VỀ ĐIỆN THOẠI"</strong> -> chọn <strong>Save / Tải về</strong> -> bấm mũi tên tải về góc thanh địa chỉ -> mở video -> bấm <strong>Chia sẻ</strong> -> chọn <strong>"Lưu video"</strong>.
+      </p>
     </div>
 
   </main>
 
-  <!-- QR Modal for connecting mobile -->
+  <!-- Progress Modal -->
+  <div id="progressModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-6 text-center space-y-5 shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-fuchsia-500/20 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400 animate-pulse">
+        <i data-lucide="sparkles" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-base font-bold text-white">Đang xử lý video & nhạc...</h3>
+        <p id="progressMessage" class="text-xs text-slate-400">Đang chuẩn bị dữ liệu...</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden p-0.5 border border-slate-700">
+          <div id="progressBar" class="bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 h-full rounded-full transition-all duration-300 w-5"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-slate-400 font-semibold px-1">
+          <span>Tiến trình</span>
+          <span id="progressPercent">10%</span>
+        </div>
+      </div>
+      <button id="btnCancelModal" class="hidden text-xs text-slate-400 hover:text-white py-1">Đóng</button>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
   <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-sm rounded-2xl p-6 text-center space-y-4 shadow-2xl relative">
       <button id="btnCloseQr" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-
       <div class="space-y-1">
         <h3 class="text-base font-bold text-white">Mở trên điện thoại</h3>
-        <p class="text-xs text-slate-400">Kết nối điện thoại cùng mạng WiFi và quét mã QR:</p>
+        <p class="text-xs text-slate-400">Quét mã QR hoặc sao chép link bên dưới:</p>
       </div>
-
       <div class="bg-white p-4 rounded-xl inline-block shadow-inner mx-auto" id="qrcode"></div>
-
       <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
         <span id="qrUrlText" class="text-slate-300 font-mono truncate mr-2 select-all"></span>
-        <button id="btnCopyUrl" class="text-cyan-400 hover:text-cyan-300 font-semibold px-2 py-1 rounded bg-slate-800 text-[11px] active:scale-95 transition">
-          Sao chép
-        </button>
+        <button id="btnCopyUrl" class="text-cyan-400 hover:text-cyan-300 font-semibold px-2 py-1 rounded bg-slate-800 text-[11px]">Sao chép</button>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript -->
   <script>
     lucide.createIcons();
 
+    // State
+    let appMode = 'music'; // 'music' | 'mute'
+    let musicSourceMode = 'search'; // 'search' | 'link' | 'upload'
+    let selectedQuality = 'best';
+    let selectedTrack = null; // { url, title }
+    let uploadedMusicId = null;
+    let uploadedMusicName = '';
+    let musicStartSec = 0;
+    let currentPlayingPreviewUrl = null;
+    let activeMood = 'trend';
+
+    // Elements
+    const tabModeMusic = document.getElementById('tabModeMusic');
+    const tabModeMute = document.getElementById('tabModeMute');
     const fbUrlInput = document.getElementById('fbUrlInput');
     const btnPaste = document.getElementById('btnPaste');
     const btnClear = document.getElementById('btnClear');
@@ -315,21 +407,50 @@
     const videoThumb = document.getElementById('videoThumb');
     const videoDuration = document.getElementById('videoDuration');
     const videoMaxRes = document.getElementById('videoMaxRes');
-    const audioStatusBadge = document.getElementById('audioStatusBadge');
     const videoTitle = document.getElementById('videoTitle');
     const videoAuthor = document.getElementById('videoAuthor');
     const qualityOptionsContainer = document.getElementById('qualityOptionsContainer');
-    const btnStartDownload = document.getElementById('btnStartDownload');
-    const btnDownloadText = document.getElementById('btnDownloadText');
-    const noAudioToggle = document.getElementById('noAudioToggle');
+
+    const musicSection = document.getElementById('musicSection');
+    const selectedMusicBadge = document.getElementById('selectedMusicBadge');
+    const moodSuggestLabel = document.getElementById('moodSuggestLabel');
+    const moodSuggestReason = document.getElementById('moodSuggestReason');
+
+    const srcTabSearch = document.getElementById('srcTabSearch');
+    const srcTabLink = document.getElementById('srcTabLink');
+    const srcTabUpload = document.getElementById('srcTabUpload');
+    const panelSearchMusic = document.getElementById('panelSearchMusic');
+    const panelLinkMusic = document.getElementById('panelLinkMusic');
+    const panelUploadMusic = document.getElementById('panelUploadMusic');
+
+    const moodPills = document.getElementById('moodPills');
+    const musicSearchInput = document.getElementById('musicSearchInput');
+    const btnSearchMusic = document.getElementById('btnSearchMusic');
+    const musicTrackList = document.getElementById('musicTrackList');
+    const audioQuickPreview = document.getElementById('audioQuickPreview');
+
+    const musicUrlInput = document.getElementById('musicUrlInput');
+    const btnPasteMusicUrl = document.getElementById('btnPasteMusicUrl');
+    const musicFileInput = document.getElementById('musicFileInput');
+    const uploadFileName = document.getElementById('uploadFileName');
+    const musicStartCustom = document.getElementById('musicStartCustom');
+    const startSecLabel = document.getElementById('startSecLabel');
+    const origAudioSelect = document.getElementById('origAudioSelect');
+
+    const btnStartProcess = document.getElementById('btnStartProcess');
+    const btnStartProcessText = document.getElementById('btnStartProcessText');
 
     const progressModal = document.getElementById('progressModal');
     const progressMessage = document.getElementById('progressMessage');
     const progressBar = document.getElementById('progressBar');
     const progressPercent = document.getElementById('progressPercent');
-    const downloadReadyBox = document.getElementById('downloadReadyBox');
-    const btnDirectSave = document.getElementById('btnDirectSave');
-    const btnCloseModal = document.getElementById('btnCloseModal');
+    const btnCancelModal = document.getElementById('btnCancelModal');
+
+    const previewCard = document.getElementById('previewCard');
+    const previewPlayer = document.getElementById('previewPlayer');
+    const previewMeta = document.getElementById('previewMeta');
+    const btnFinalDownload = document.getElementById('btnFinalDownload');
+    const btnChangeMusic = document.getElementById('btnChangeMusic');
 
     const btnShowQr = document.getElementById('btnShowQr');
     const qrModal = document.getElementById('qrModal');
@@ -337,31 +458,54 @@
     const qrUrlText = document.getElementById('qrUrlText');
     const btnCopyUrl = document.getElementById('btnCopyUrl');
 
-    let currentVideoData = null;
-    let selectedQuality = "best";
-
-    // Toggle no audio updates UI
-    noAudioToggle.addEventListener('change', () => {
-      updateAudioStateUI();
-    });
-
-    function updateAudioStateUI() {
-      const isNoAudio = noAudioToggle.checked;
-      if (isNoAudio) {
-        audioStatusBadge.classList.remove('hidden');
-        btnDownloadText.textContent = 'TẢI VIDEO 2K (KHÔNG TIẾNG) VỀ ĐIỆN THOẠI';
-        btnStartDownload.className = 'w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-3.5 rounded-xl text-white shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 text-sm mt-3';
+    // Mode Switcher
+    function setAppMode(mode) {
+      appMode = mode;
+      if (mode === 'music') {
+        tabModeMusic.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white shadow-md';
+        tabModeMute.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white';
+        musicSection.classList.remove('hidden');
+        btnStartProcessText.textContent = 'TẢI VIDEO 2K & GHÉP NHẠC XEM TRƯỚC';
+        btnStartProcess.className = 'w-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-orange-500 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-4 rounded-2xl text-white shadow-xl shadow-fuchsia-600/25 flex items-center justify-center gap-2 text-sm';
       } else {
-        audioStatusBadge.classList.add('hidden');
-        btnDownloadText.textContent = 'TẢI VIDEO 2K (CÓ ÂM THANH) VỀ ĐIỆN THOẠI';
-        btnStartDownload.className = 'w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-3.5 rounded-xl text-white shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 text-sm mt-3';
+        tabModeMute.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow-md';
+        tabModeMusic.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white';
+        musicSection.classList.add('hidden');
+        btnStartProcessText.textContent = 'TẢI VIDEO 2K KHÔNG TIẾNG';
+        btnStartProcess.className = 'w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:opacity-95 active:scale-[0.98] transition font-extrabold py-4 rounded-2xl text-white shadow-xl shadow-orange-500/25 flex items-center justify-center gap-2 text-sm';
+      }
+    }
+    tabModeMusic.addEventListener('click', () => setAppMode('music'));
+    tabModeMute.addEventListener('click', () => setAppMode('mute'));
+
+    // Music Source Sub-tabs
+    function setMusicSourceTab(src) {
+      musicSourceMode = src;
+      srcTabSearch.className = src === 'search' ? 'py-2 rounded-lg bg-slate-800 text-white transition' : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
+      srcTabLink.className = src === 'link' ? 'py-2 rounded-lg bg-slate-800 text-white transition' : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
+      srcTabUpload.className = src === 'upload' ? 'py-2 rounded-lg bg-slate-800 text-white transition' : 'py-2 rounded-lg text-slate-400 hover:text-white transition';
+
+      panelSearchMusic.classList.toggle('hidden', src !== 'search');
+      panelLinkMusic.classList.toggle('hidden', src !== 'link');
+      panelUploadMusic.classList.toggle('hidden', src !== 'upload');
+      updateSelectedMusicBadge();
+    }
+    srcTabSearch.addEventListener('click', () => setMusicSourceTab('search'));
+    srcTabLink.addEventListener('click', () => setMusicSourceTab('link'));
+    srcTabUpload.addEventListener('click', () => setMusicSourceTab('upload'));
+
+    function updateSelectedMusicBadge() {
+      if (musicSourceMode === 'search') {
+        selectedMusicBadge.textContent = selectedTrack ? `🎵 ${selectedTrack.title}` : 'Tự chọn bài đầu tiên';
+      } else if (musicSourceMode === 'link') {
+        selectedMusicBadge.textContent = musicUrlInput.value.trim() ? '🔗 Dùng nhạc từ link' : 'Chưa dán link nhạc';
+      } else {
+        selectedMusicBadge.textContent = uploadedMusicName ? `📁 ${uploadedMusicName}` : 'Chưa chọn file';
       }
     }
 
-    fbUrlInput.addEventListener('input', () => {
-      btnClear.classList.toggle('hidden', !fbUrlInput.value.trim());
-    });
-
+    // URL input controls
+    fbUrlInput.addEventListener('input', () => btnClear.classList.toggle('hidden', !fbUrlInput.value.trim()));
     btnClear.addEventListener('click', () => {
       fbUrlInput.value = '';
       btnClear.classList.add('hidden');
@@ -374,47 +518,89 @@
         if (text) {
           fbUrlInput.value = text.trim();
           btnClear.classList.remove('hidden');
-          showAlert('Đã dán link video Facebook!', 'success');
+          showAlert('Đã dán link video!', 'success');
         }
-      } catch (err) {
+      } catch {
         showAlert('Hãy bấm giữ ô nhập và chọn "Dán".', 'info');
       }
     });
 
+    btnPasteMusicUrl.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          musicUrlInput.value = text.trim();
+          updateSelectedMusicBadge();
+        }
+      } catch {}
+    });
+    musicUrlInput.addEventListener('input', updateSelectedMusicBadge);
+
+    // Upload audio file
+    musicFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadFileName.textContent = `Đang tải lên: ${file.name}...`;
+      const formData = new FormData();
+      formData.append('file', file);
+      try {
+        const res = await fetch('/api/music/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Tải lên thất bại');
+        uploadedMusicId = data.music_id;
+        uploadedMusicName = data.filename;
+        uploadFileName.textContent = `✅ Đã sẵn sàng: ${data.filename}`;
+        updateSelectedMusicBadge();
+      } catch (err) {
+        uploadFileName.textContent = `❌ ${err.message}`;
+      }
+    });
+
+    // Start second chips
+    document.querySelectorAll('.sec-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.dataset.sec, 10);
+        setStartSec(sec);
+      });
+    });
+    musicStartCustom.addEventListener('input', () => {
+      const sec = Math.max(0, parseInt(musicStartCustom.value || '0', 10));
+      musicStartSec = sec;
+      startSecLabel.textContent = `${sec}s`;
+    });
+    function setStartSec(sec) {
+      musicStartSec = sec;
+      musicStartCustom.value = sec;
+      startSecLabel.textContent = `${sec}s`;
+      document.querySelectorAll('.sec-chip').forEach(b => {
+        const active = parseInt(b.dataset.sec, 10) === sec;
+        b.className = active
+          ? 'sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-fuchsia-600 text-white'
+          : 'sec-chip flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300';
+      });
+    }
+
     function showAlert(msg, type = 'error') {
       statusAlert.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/30', 'text-red-400', 'bg-green-500/10', 'border-green-500/30', 'text-green-400', 'bg-blue-500/10', 'border-blue-500/30', 'text-blue-400');
-      
       let icon = 'alert-circle';
-      if (type === 'error') {
-        statusAlert.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-400');
-      } else if (type === 'success') {
-        statusAlert.classList.add('bg-green-500/10', 'border-green-500/30', 'text-green-400');
-        icon = 'check-circle';
-      } else {
-        statusAlert.classList.add('bg-blue-500/10', 'border-blue-500/30', 'text-blue-400');
-        icon = 'info';
-      }
-
-      statusAlert.innerHTML = `
-        <i data-lucide="${icon}" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
-        <span>${msg}</span>
-      `;
+      if (type === 'error') statusAlert.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-400');
+      else if (type === 'success') { statusAlert.classList.add('bg-green-500/10', 'border-green-500/30', 'text-green-400'); icon = 'check-circle'; }
+      else { statusAlert.classList.add('bg-blue-500/10', 'border-blue-500/30', 'text-blue-400'); icon = 'info'; }
+      statusAlert.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 flex-shrink-0 mt-0.5"></i><span>${msg}</span>`;
       lucide.createIcons();
     }
 
-    function hideAlert() {
-      statusAlert.classList.add('hidden');
-    }
-
+    // Fetch Video Info + Auto Suggest Music
     btnFetch.addEventListener('click', async () => {
       const url = fbUrlInput.value.trim();
       if (!url) {
-        showAlert('Vui lòng dán link video Facebook trước.');
+        showAlert('Vui lòng dán link video trước.');
         return;
       }
 
-      hideAlert();
+      statusAlert.classList.add('hidden');
       resultCard.classList.add('hidden');
+      previewCard.classList.add('hidden');
       loadingBox.classList.remove('hidden');
       btnFetch.disabled = true;
 
@@ -424,14 +610,14 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url })
         });
-
         const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || 'Không thể lấy thông tin video');
-        }
+        if (!res.ok) throw new Error(data.detail || 'Không thể lấy thông tin video');
 
-        currentVideoData = data;
         renderVideoData(data);
+        const suggestedMood = data.suggested_mood?.mood || 'trend';
+        moodSuggestLabel.textContent = `Gợi ý hợp video: ${data.suggested_mood?.label || 'Hot Trend'}`;
+        moodSuggestReason.textContent = data.suggested_mood?.reason || 'Tự động chọn nhạc theo chủ đề';
+        loadTrendingMusic(suggestedMood, null);
       } catch (err) {
         showAlert(err.message, 'error');
       } finally {
@@ -444,79 +630,232 @@
       videoThumb.src = data.thumbnail || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80';
       videoDuration.querySelector('span').textContent = data.duration || '00:00';
       videoTitle.textContent = data.title;
-      videoAuthor.textContent = data.uploader || 'Facebook Creator';
+      videoAuthor.textContent = data.uploader || 'Creator';
       videoMaxRes.textContent = data.max_resolution ? `${data.max_resolution} Ultra HD` : '2K Ultra HD';
 
       qualityOptionsContainer.innerHTML = '';
       selectedQuality = data.options[0]?.id || 'best';
 
-      data.options.forEach((opt, idx) => {
+      data.options.slice(0, 4).forEach((opt, idx) => {
         const label = document.createElement('label');
-        label.className = `flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${
-          idx === 0 
-            ? 'bg-amber-950/20 border-amber-500/50 shadow-sm' 
-            : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+        label.className = `flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs ${
+          idx === 0 ? 'bg-blue-950/40 border-blue-500/60 text-white' : 'bg-slate-950/60 border-slate-800 text-slate-300'
         }`;
-        
         label.innerHTML = `
-          <div class="flex items-center gap-3">
-            <input type="radio" name="video_quality" value="${opt.id}" ${idx === 0 ? 'checked' : ''} class="w-4 h-4 text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500">
-            <span class="text-xs font-semibold text-slate-200">${opt.label}</span>
-          </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded ${
-            opt.badge.includes('2K') || opt.badge.includes('Khuyên') 
-              ? 'badge-2k text-white' 
-              : 'bg-slate-800 text-slate-400'
-          }">${opt.badge}</span>
+          <input type="radio" name="video_quality" value="${opt.id}" ${idx === 0 ? 'checked' : ''} class="w-3.5 h-3.5 text-blue-500">
+          <span class="font-semibold truncate">${opt.label}</span>
         `;
-
         label.querySelector('input').addEventListener('change', (e) => {
           selectedQuality = e.target.value;
           document.querySelectorAll('#qualityOptionsContainer label').forEach(l => {
-            l.className = 'flex items-center justify-between p-3 rounded-xl border cursor-pointer transition bg-slate-950/60 border-slate-800 hover:border-slate-700';
+            l.className = 'flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs bg-slate-950/60 border-slate-800 text-slate-300';
           });
-          label.className = 'flex items-center justify-between p-3 rounded-xl border cursor-pointer transition bg-amber-950/20 border-amber-500/50 shadow-sm';
+          label.className = 'flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs bg-blue-950/40 border-blue-500/60 text-white';
         });
-
         qualityOptionsContainer.appendChild(label);
       });
 
-      updateAudioStateUI();
       resultCard.classList.remove('hidden');
-      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       lucide.createIcons();
     }
 
-    btnStartDownload.addEventListener('click', async () => {
+    // Load Trending Music List
+    async function loadTrendingMusic(mood, query) {
+      activeMood = mood || activeMood;
+      musicTrackList.innerHTML = `<div class="text-xs text-slate-400 text-center py-4 animate-pulse">🔍 Đang tìm nhạc trend phù hợp...</div>`;
+
+      try {
+        const params = new URLSearchParams();
+        if (query) params.set('q', query);
+        else params.set('mood', activeMood);
+
+        const res = await fetch(`/api/music/trending?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Lỗi tải danh sách nhạc');
+
+        // Render Mood Pills
+        moodPills.innerHTML = '';
+        (data.presets || []).forEach(p => {
+          const btn = document.createElement('button');
+          const isActive = !query && p.id === activeMood;
+          btn.className = `flex-shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition ${
+            isActive
+              ? 'bg-fuchsia-600 border-fuchsia-400 text-white'
+              : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+          }`;
+          btn.textContent = p.label;
+          btn.addEventListener('click', () => {
+            musicSearchInput.value = '';
+            loadTrendingMusic(p.id, null);
+          });
+          moodPills.appendChild(btn);
+        });
+
+        // Render Tracks
+        musicTrackList.innerHTML = '';
+        const tracks = data.tracks || [];
+        if (tracks.length === 0) {
+          musicTrackList.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Không tìm thấy bài hát phù hợp. Hãy thử từ khoá khác!</p>`;
+          return;
+        }
+
+        // Auto select first track if none selected
+        selectedTrack = tracks[0];
+        updateSelectedMusicBadge();
+
+        tracks.forEach((tr, idx) => {
+          const item = document.createElement('div');
+          const isSelected = selectedTrack && selectedTrack.url === tr.url;
+          item.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition ${
+            isSelected ? 'bg-fuchsia-950/35 border-fuchsia-500/60' : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
+          }`;
+
+          item.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <button type="button" class="btn-play-snippet w-8 h-8 rounded-full bg-slate-800 hover:bg-fuchsia-600 text-white flex items-center justify-center flex-shrink-0 transition" title="Nghe thử 20s">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              </button>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-100 truncate">${tr.title}</p>
+                <p class="text-[10px] text-slate-400 truncate">${tr.uploader} • ${tr.duration_str}</p>
+              </div>
+            </div>
+            <span class="select-tag text-[10px] font-bold px-2 py-1 rounded-lg flex-shrink-0 ${
+              isSelected ? 'bg-fuchsia-600 text-white' : 'bg-slate-800 text-slate-400'
+            }">${isSelected ? 'Đã chọn' : 'Chọn'}</span>
+          `;
+
+          // Tap item to select
+          item.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-play-snippet')) return;
+            selectedTrack = tr;
+            updateSelectedMusicBadge();
+            musicTrackList.querySelectorAll('> div').forEach(el => {
+              el.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition bg-slate-950/70 border-slate-800 hover:border-slate-700';
+              const tag = el.querySelector('.select-tag');
+              tag.className = 'select-tag text-[10px] font-bold px-2 py-1 rounded-lg flex-shrink-0 bg-slate-800 text-slate-400';
+              tag.textContent = 'Chọn';
+            });
+            item.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition bg-fuchsia-950/35 border-fuchsia-500/60';
+            const tag = item.querySelector('.select-tag');
+            tag.className = 'select-tag text-[10px] font-bold px-2 py-1 rounded-lg flex-shrink-0 bg-fuchsia-600 text-white';
+            tag.textContent = 'Đã chọn';
+          });
+
+          // Tap play button to quick-listen
+          const playBtn = item.querySelector('.btn-play-snippet');
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const streamUrl = `/api/music/preview?url=${encodeURIComponent(tr.url)}`;
+            if (currentPlayingPreviewUrl === tr.url && !audioQuickPreview.paused) {
+              audioQuickPreview.pause();
+              playBtn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i>`;
+              lucide.createIcons();
+              return;
+            }
+            document.querySelectorAll('.btn-play-snippet').forEach(b => {
+              b.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i>`;
+            });
+            playBtn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>`;
+            lucide.createIcons();
+
+            currentPlayingPreviewUrl = tr.url;
+            audioQuickPreview.src = streamUrl;
+            audioQuickPreview.play().then(() => {
+              playBtn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5 text-fuchsia-300"></i>`;
+              lucide.createIcons();
+            }).catch(() => {
+              playBtn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i>`;
+              lucide.createIcons();
+            });
+          });
+
+          musicTrackList.appendChild(item);
+        });
+        lucide.createIcons();
+      } catch (err) {
+        musicTrackList.innerHTML = `<p class="text-xs text-red-400 text-center py-4">${err.message}</p>`;
+      }
+    }
+
+    btnSearchMusic.addEventListener('click', () => {
+      const q = musicSearchInput.value.trim();
+      if (q) loadTrendingMusic(activeMood, q);
+    });
+    musicSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = musicSearchInput.value.trim();
+        if (q) loadTrendingMusic(activeMood, q);
+      }
+    });
+
+    // Start Download & Music Merge
+    btnStartProcess.addEventListener('click', async () => {
       const url = fbUrlInput.value.trim();
       if (!url) return;
 
-      const isNoAudio = noAudioToggle.checked;
+      // Stop any snippet playing
+      audioQuickPreview.pause();
+
+      const payload = {
+        url,
+        quality: selectedQuality,
+        no_audio: true,
+        orig_volume: 0.0,
+        music_start: musicStartSec,
+        music_volume: 1.0,
+        fade_out: true,
+        auto_pick_music: false,
+      };
+
+      if (appMode === 'music') {
+        payload.orig_volume = parseFloat(origAudioSelect.value || '0');
+        payload.no_audio = payload.orig_volume <= 0;
+
+        if (musicSourceMode === 'search') {
+          if (selectedTrack) {
+            payload.music_url = selectedTrack.url;
+            payload.music_title = selectedTrack.title;
+          } else {
+            payload.auto_pick_music = true;
+          }
+        } else if (musicSourceMode === 'link') {
+          const mUrl = musicUrlInput.value.trim();
+          if (!mUrl) {
+            showAlert('Hãy dán link nhạc TikTok / YouTube / SoundCloud hoặc chuyển sang tab Kho Trend.');
+            return;
+          }
+          payload.music_url = mUrl;
+          payload.music_title = 'Nhạc từ đường link';
+        } else if (musicSourceMode === 'upload') {
+          if (!uploadedMusicId) {
+            showAlert('Hãy chọn file nhạc MP3/M4A từ điện thoại.');
+            return;
+          }
+          payload.music_upload_id = uploadedMusicId;
+          payload.music_title = uploadedMusicName;
+        }
+      }
+
       progressModal.classList.remove('hidden');
-      downloadReadyBox.classList.add('hidden');
-      progressBar.style.width = '15%';
-      progressPercent.textContent = '15%';
-      progressMessage.textContent = isNoAudio 
-        ? 'Đang kết nối Facebook & lấy luồng 2K không âm thanh...' 
-        : 'Đang chuẩn bị tải...';
+      btnCancelModal.classList.add('hidden');
+      progressBar.style.width = '10%';
+      progressPercent.textContent = '10%';
+      progressMessage.textContent = appMode === 'music' ? 'Đang tải video 2K & chuẩn bị nhạc...' : 'Đang tải video 2K không tiếng...';
 
       try {
         const res = await fetch('/api/download', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
-            url, 
-            quality: selectedQuality,
-            no_audio: isNoAudio
-          })
+          body: JSON.stringify(payload)
         });
-
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Không thể bắt đầu tải');
+        if (!res.ok) throw new Error(data.detail || 'Không thể bắt đầu xử lý');
 
         pollProgress(data.job_id);
       } catch (err) {
-        progressMessage.textContent = 'Lỗi: ' + err.message;
+        progressMessage.textContent = '❌ ' + err.message;
+        btnCancelModal.classList.remove('hidden');
       }
     });
 
@@ -525,43 +864,52 @@
         try {
           const res = await fetch(`/api/progress/${jobId}`);
           const job = await res.json();
-
           if (!res.ok) throw new Error(job.detail);
 
-          const pct = Math.max(15, Math.min(job.progress || 15, 100));
+          const pct = Math.max(10, Math.min(job.progress || 10, 100));
           progressBar.style.width = `${pct}%`;
           progressPercent.textContent = `${pct}%`;
-          progressMessage.textContent = job.message || 'Đang xử lý video...';
+          progressMessage.textContent = job.message || 'Đang xử lý...';
 
           if (job.status === 'completed') {
             clearInterval(interval);
-            progressBar.style.width = '100%';
-            progressPercent.textContent = '100%';
-            progressMessage.textContent = '✨ Video 2K (không âm thanh) đã sẵn sàng!';
-
-            const downloadUrl = `/api/get-file/${jobId}`;
-            btnDirectSave.href = downloadUrl;
-            downloadReadyBox.classList.remove('hidden');
-
-            // Tự động kích hoạt tải về máy điện thoại
-            window.location.href = downloadUrl;
+            progressModal.classList.add('hidden');
+            showPreviewResult(jobId, job);
           } else if (job.status === 'error') {
             clearInterval(interval);
             progressMessage.textContent = '❌ ' + (job.message || 'Xử lý thất bại');
-            downloadReadyBox.classList.remove('hidden');
+            btnCancelModal.classList.remove('hidden');
           }
         } catch (e) {
           clearInterval(interval);
           progressMessage.textContent = 'Lỗi kết nối kiểm tra tiến trình.';
+          btnCancelModal.classList.remove('hidden');
         }
-      }, 1000);
+      }, 900);
     }
 
-    btnCloseModal.addEventListener('click', () => {
-      progressModal.classList.add('hidden');
+    btnCancelModal.addEventListener('click', () => progressModal.classList.add('hidden'));
+
+    function showPreviewResult(jobId, job) {
+      const sizeMB = job.file_size ? (job.file_size / (1024 * 1024)).toFixed(1) : '?';
+      const musicTxt = job.music_title ? `Nhạc: ${job.music_title.slice(0, 35)}` : (job.has_music ? 'Đã ghép nhạc' : 'Không tiếng');
+      previewMeta.textContent = `${musicTxt} • ${sizeMB} MB • Chuẩn H.264`;
+
+      previewPlayer.src = `/api/preview/${jobId}`;
+      previewPlayer.load();
+      btnFinalDownload.href = `/api/get-file/${jobId}`;
+
+      previewCard.classList.remove('hidden');
+      previewCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      lucide.createIcons();
+    }
+
+    btnChangeMusic.addEventListener('click', () => {
+      previewPlayer.pause();
+      musicSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Mobile Connection & QR Code
+    // QR Modal
     let qrGenerated = false;
     async function resolveMobileUrl() {
       const host = window.location.hostname;
@@ -572,7 +920,7 @@
         const res = await fetch('/api/network-info');
         const net = await res.json();
         return net.mobile_url || window.location.origin;
-      } catch (e) {
+      } catch {
         return window.location.origin;
       }
     }
@@ -582,32 +930,19 @@
       if (!qrGenerated) {
         const targetUrl = await resolveMobileUrl();
         qrUrlText.textContent = targetUrl;
-
         document.getElementById('qrcode').innerHTML = '';
         new QRCode(document.getElementById('qrcode'), {
-          text: targetUrl,
-          width: 180,
-          height: 180,
-          colorDark: "#020617",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
+          text: targetUrl, width: 180, height: 180,
+          colorDark: '#020617', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M
         });
         qrGenerated = true;
       }
     });
-
-    btnCloseQr.addEventListener('click', () => {
-      qrModal.classList.add('hidden');
-    });
-
+    btnCloseQr.addEventListener('click', () => qrModal.classList.add('hidden'));
     btnCopyUrl.addEventListener('click', () => {
       navigator.clipboard.writeText(qrUrlText.textContent);
       btnCopyUrl.textContent = 'Đã sao chép!';
       setTimeout(() => btnCopyUrl.textContent = 'Sao chép', 2000);
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      qrUrlText.textContent = await resolveMobileUrl();
     });
   </script>
 </body>
